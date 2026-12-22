@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 @property --cover-color{syntax:"<color>";inherits:true;initial-value:#343840}
 :root{color-scheme:dark;--cover-color:#3a3f48;--charcoal:#292d34;--text:#f5f5f6}
 *{box-sizing:border-box}
@@ -40,3 +41,5 @@ button:disabled{opacity:.28!important;cursor:not-allowed!important;transform:non
 @media(max-width:760px),(orientation:portrait){body{overflow:auto}.app{height:auto;min-height:100dvh;padding:62px 20px 24px}.topbar{inset:16px 18px auto}.layout{grid-template-columns:1fr;gap:26px;padding:10px 0 20px}.art>a{width:min(68vw,360px)}.details{padding:0}h1{font-size:clamp(30px,8vw,46px)}.progress{margin-top:27px}.controls{margin-top:22px}}
 @media(max-width:480px){.brand{font-size:13px}.brand svg{width:22px;height:22px}.actions{flex-direction:column}.dialogHead,.dialogBody{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+/* Nasconde in modo affidabile placeholder e icone non attive */
+.fallback[hidden],#cover[hidden],.play svg[hidden]{display:none!important}
