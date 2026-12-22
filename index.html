@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#292d34">
+<meta name="description" content="Player musicale fullscreen minimal per Spotify">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Now Playing</title>
+</head>
+<body>
+<main class="app">
+<header class="topbar">
+<a class="brand" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Contenuti forniti da Spotify">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M5.5 9.1c4.4-1.3 9.7-.7 13.1 1.3M6.4 12.1c3.7-1 8-.5 11 1.2M7.2 15c3.1-.7 6.4-.3 8.8 1.1" fill="none" stroke="#101010" stroke-width="1.55" stroke-linecap="round"/></svg><span>Spotify</span></a>
+<button id="settings" class="settings" aria-label="Impostazioni" title="Impostazioni">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.7 7.7 0 0 1-1.4.8l-.2 1.5h-2.2l-.4-1.4a7.7 7.7 0 0 1-1.6 0l-.7 1.3-2-.7.1-1.5a7.7 7.7 0 0 1-1.2-1.1l-1.5.3-1-2 1.1-1a7.7 7.7 0 0 1-.1-1.6L5.5 9.7l.8-2.1 1.5.1a7.7 7.7 0 0 1 1.2-1.1L9 5.1l2.1-.7.8 1.3a7.7 7.7 0 0 1 1.6 0l.6-1.3 2.1.8-.1 1.5a7.7 7.7 0 0 1 1.2 1.2l1.5-.2.9 2-1.1 1a7.7 7.7 0 0 1 0 1.6Z"/></svg></button>
+</header>
+<section class="layout" aria-label="Brano in riproduzione">
+<div class="art"><a id="coverLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Apri copertina su Spotify"><div class="artbox">
+<div id="fallback" class="fallback"><span class="note">♪</span><span>LA TUA MUSICA<br>TI ASPETTA</span></div>
+<img id="cover" alt="Copertina del brano" hidden></div></a></div>
+<div class="details">
+<div class="copy"><h1><a id="trackLink" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer"><span id="title">In attesa di musica</span></a></h1>
+<p id="artist" class="artist">Apri Impostazioni per collegare Spotify.</p><p id="album" class="album"></p></div>
+<div class="progress"><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posizione del brano" disabled><div class="times"><span id="elapsed">0:00</span><span id="remaining">−0:00</span></div></div>
+<div class="controls">
+<button id="previous" class="skip" aria-label="Brano precedente" disabled><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6 8 12l11 6V6Z"/></svg></button>
+<button id="toggle" class="play" aria-label="Riproduci o metti in pausa" disabled><svg id="playIcon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+<button id="next" class="skip" aria-label="Brano successivo" disabled><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l11 6-11 6V6Z"/></svg></button>
+</div></div></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" class="dialog">
+<form method="dialog" class="dialogHead"><div><div class="eyebrow">CONFIGURAZIONE</div><h2>Collega il tuo account</h2></div><button class="close" value="cancel" aria-label="Chiudi">×</button></form>
+<div class="dialogBody"><p class="intro">Inserisci il Client ID della tua app Spotify. Non serve il Client Secret: non inserire qui la password del tuo account.</p>
+<label for="clientId" class="label">CLIENT ID</label><input id="clientId" class="field" placeholder="Incolla il Client ID Spotify" autocomplete="off" spellcheck="false">
+<div class="redirectRow"><span class="label">REDIRECT URI DA REGISTRARE SU SPOTIFY</span><button id="copy" class="copy" type="button">COPIA</button></div><div id="redirect" class="redirect"></div>
+<p class="hint">Nel Developer Dashboard crea un'app personale con Web API e aggiungi esattamente questo indirizzo in Redirect URIs. Se richiesto, aggiungi il tuo account nella sezione User Management.</p>
+<div class="actions"><button id="save" class="secondary" type="button">Salva Client ID</button><button id="connect" class="primary" type="button">Accedi a Spotify</button></div>
+<div class="dialogFoot"><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard ↗</a><button id="disconnect" class="disconnect" type="button">Disconnetti account</button></div>
+</div></dialog>
+<script src="./app.js" defer></script>
+</body></html>
